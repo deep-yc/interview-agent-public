@@ -85,7 +85,7 @@ Recall 下降是预期内的：query 不再是题干原文，向量匹配变难�
 
 **向量化文本的影响大于所有检索参数**：把「题干 + 400 字参考答案」改成只向量化题干后（`EMBED_QUESTION_ONLY=true`，默认），原题命中 98% → 100%，Recall@10 从 0.7133 到 0.7633（+5.0pt）。原因：参考答案长达数百字，把题干语义摊薄，短 query 与长文档的向量相似度被拉低。参考答案仍随 `content` 返回，出题与低分巩固逻辑不受影响。
 
-> ⚠️ **不要把 Recall@20 的变化算进这个改进**：上面这组基线（`eval_report_20261206_201009.md`）每样本只返回了 10 条候选，它的 Recall@20 在数学上不可能高于 Recall@10，属于评测器 bug 修掉之前的历史数据。该 bug 已在 `RetrievalEvaluator` 中修复（评估时把 `EVAL_RETRIEVE_TOP_K` 传给 rerank 而不是用默认 10）。因此「Recall@20 +11pt」这个结论已从 README 与面试稿中删除。
+> ⚠️ **不要把 Recall@20 的变化算进这个改进**：上面这组基线（`eval_report_20261206_201009.md`）每样本只返回了 10 条候选，它的 Recall@20 在数学上不可能高于 Recall@10，属于评测器 bug 修掉之前的历史数据。该 bug 已在 `RetrievalEvaluator` 中修复（评估时把 `EVAL_RETRIEVE_TOP_K` 传给 rerank 而不是用默认 10）。因此「Recall@20 +11pt」这个结论已从 README 与项目经历文档中删除。
 
 重建向量不必重新解析题库：`eval --reindex --embed question|full` 会按 `manifest.json` 清空并重写 `eval_user` 的向量，只花 embedding 费用（308 条约 80 秒）。
 
