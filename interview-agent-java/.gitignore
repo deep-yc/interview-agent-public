@@ -1,0 +1,26 @@
+# 构建产物
+target/
+*.jar
+*.war
+*.class
+
+# 本地环境变量与密钥（务必不要提交）
+.env
+.env.local
+.env.*.local
+
+# 运行日志
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# 操作系统
+.DS_Store
+Thumbs.db
+__MACOSX/
+._*
