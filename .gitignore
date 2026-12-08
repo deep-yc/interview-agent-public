@@ -1,0 +1,37 @@
+# ===== 依赖与构建产物 =====
+node_modules/
+target/
+dist/
+dist-ssr/
+.vite/
+*.class
+*.jar
+*.war
+
+# ===== 环境变量与密钥（务必不要提交） =====
+.env
+.env.local
+.env.*.local
+
+# ===== 运行日志与运行时状态 =====
+logs/
+*.log
+logs/pids.json
+
+# ===== 可重新生成的评估产物（原始报告留档在 data/eval/reports，按需清理） =====
+# 如需在仓库内保留评估报告，请注释掉下一行
+# interview-agent-java/data/eval/reports/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# ===== 本地临时文件 =====
+*.tmp
+hs_err_pid*

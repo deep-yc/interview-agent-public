@@ -1,0 +1,22 @@
+# 本地环境覆盖配置（由 DSH 生成，2026-11-22）
+# 背景：docker-compose.yml 里引用的 docker.m.daocloud.io/minio/minio:RELEASE.2023-03-20T20-16-18Z
+#       已 403（MinIO 官方从 Docker Hub 下架了全部镜像），改用 Bitnami 归档镜像。
+# 用法：与 docker-compose.yml 放同一目录，docker-compose 会自动合并，无需额外参数。
+services:
+  minio:
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r5
+    # Bitnami 镜像默认以 uid 1001 运行，写 Docker 命名卷会权限不足，这里用 root 启动
+    user: "0"
+    environment:
+      # MinIO 2025 只认 ROOT_USER/ROOT_PASSWORD，原来的 MINIO_ACCESS_KEY 已废弃
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      # 数据目录对齐 docker-compose.yml 中 minio_data:/minio_data 的挂载点
+      MINIO_DATA_DIR: /minio_data
+      MINIO_SCHEME: http
+      MINIO_API_PORT_NUMBER: "9000"
+      MINIO_CONSOLE_PORT_NUMBER: "9001"
+      # 跳过 Bitnami 的 mc 客户端初始化（不需要预建 bucket）
+      MINIO_SKIP_CLIENT: "yes"
+    # 用 Bitnami 自带的 run.sh，避免直接覆盖 entrypoint 导致初始化步骤缺失
+    command: ["/opt/bitnami/scripts/minio/run.sh"]

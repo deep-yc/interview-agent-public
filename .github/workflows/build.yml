@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend-test:
+    name: Backend unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interview-agent-java
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # 含 Testcontainers 集成测试（runner 自带 Docker，会起真实 MySQL 校验建表与写入 SQL）；
+      # 本地无 Docker 时该测试自动跳过，不会阻塞开发。
+      - name: Unit + integration tests
+        run: mvn -B test
+
+  frontend-build:
+    name: Frontend test, typecheck & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interview-agent-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: interview-agent-web/package-lock.json
+      - run: npm ci
+      - name: Unit tests
+        run: npm run test
+      - name: Typecheck
+        run: npx tsc -b --noEmit
+      - name: Build
+        run: npm run build
