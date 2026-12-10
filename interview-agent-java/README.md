@@ -121,7 +121,7 @@ interview-agent-java/                   仓库根目录
 │           │   ├── StageScheduler.java          #   阶段化自适应取题
 │           │   └── InterviewCallbacks.java      #   面试过程回调
 │           ├── skill/                           # Skill 技能系统（4 个内置 Skill + 注册中心）
-│           ├── mcp/                             # 工具：GitHubTool / WebScraperTool
+│           ├── tools/                             # 工具：GitHubTool / WebScraperTool
 │           ├── loader/                          # 文档加载与题库解析（PDF / DOCX / Web / 题库）
 │           ├── auth/                            # JWT 认证、WS 票据、登录限流
 │           ├── handler/                         # WebSocketHandler / 健康检查 / 历史查询

@@ -1,4 +1,4 @@
-package com.interview.agent.mcp;
+package com.interview.agent.tools;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

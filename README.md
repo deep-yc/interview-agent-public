@@ -4,6 +4,8 @@ Java 21 + Spring Boot 3.4 + Spring AI Alibaba + React 的 AI 模拟面试系统�
 
 > 这是公开版仓库，**不包含第三方题库与评估基准数据**（完整数据只保留在本地开发版）。
 >
+> **两分钟版本**：[FINDINGS.md](FINDINGS.md) —— 6 条决策（问题 / 选择 / 代价）、可引用的指标口径、已知限制。
+>
 > [![build](https://github.com/deep-yc/interview-agent-public/actions/workflows/build.yml/badge.svg)](https://github.com/deep-yc/interview-agent-public/actions/workflows/build.yml)
 
 ## 仓库结构

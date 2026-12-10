@@ -1,6 +1,6 @@
 package com.interview.agent.loader;
 
-import com.interview.agent.mcp.WebScraperTool;
+import com.interview.agent.tools.WebScraperTool;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;

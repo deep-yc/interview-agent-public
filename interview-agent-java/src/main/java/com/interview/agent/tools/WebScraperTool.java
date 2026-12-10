@@ -1,4 +1,4 @@
-package com.interview.agent.mcp;
+package com.interview.agent.tools;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

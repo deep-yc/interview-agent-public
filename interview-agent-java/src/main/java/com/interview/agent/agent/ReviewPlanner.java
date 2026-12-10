@@ -4,7 +4,7 @@ import com.alibaba.cloud.ai.graph.agent.ReactAgent;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.interview.agent.mcp.GitHubTool;
+import com.interview.agent.tools.GitHubTool;
 import com.interview.agent.model.EvaluationReport;
 import com.interview.agent.model.ReviewPlan;
 import lombok.RequiredArgsConstructor;
